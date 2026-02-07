@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Invitation</title>
+    <style>
+        /* ============================================
+           VALENTINE'S DAY INVITATION - STYLESHEET
+           ============================================ */
+
+        /* Root color variables for easy customization */
+        :root {
+            --primary-color: #ff6b9d;
+            --secondary-color: #ffa5c7;
+            --accent-color: #ff4757;
+            --light-bg: #ffe4f0;
+            --text-dark: #333;
+            --text-light: #666;
+        }
+
+        /* ============================================
+           GENERAL STYLES
+           ============================================ */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fff5f9 0%, #ffe4f0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-dark);
+            overflow: hidden;
+        }
+
+        /* Background decorative hearts */
+        .background-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .background-hearts::before,
+        .background-hearts::after {
+            content: '💗';
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.1;
+        }
+
+        .background-hearts::before {
+            top: 10%;
+            left: 5%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .background-hearts::after {
+            bottom: 10%;
+            right: 5%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        /* ============================================
+           CONTAINER & STAGES
+           ============================================ */
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            height: 100vh;
+            z-index: 2;
+        }
+
+        .stage {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .stage.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ============================================
+           STAGE 1: ENVELOPE
+           ============================================ */
+
+        .envelope-stage {
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .envelope {
+            position: relative;
+            width: 280px;
+            height: 200px;
+            cursor: pointer;
+        }
+
+        .envelope-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Envelope back/body */
+        .envelope-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff9ebb 0%, #ffa5c7 100%);
+            border: 3px solid var(--accent-color);
+            border-radius: 5px;
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.3);
+            z-index: 1;
+            transform-origin: top;
+        }
+
+        /* Envelope flap (triangular closure) */
+        .envelope-flap {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 100px solid var(--primary-color);
+            top: 0;
+            left: 0;
+            z-index: 2;
+            transform-origin: top;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.2);
+        }
+
+        /* Flap opens when envelope is clicked */
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        /* Heart decoration on envelope */
+        .envelope-heart {
+            position: absolute;
+            font-size: 3rem;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        /* Click instruction text */
+        .click-instruction {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* ============================================
+           STAGE 2: SLIDESHOW
+           ============================================ */
+
+        .slideshow-stage {
+            flex-direction: column;
+        }
+
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            max-width: 550px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            padding: 0;
+        }
+
+        .slides-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 100%;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            visibility: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide img {
+            width: 100%;
+            flex: 1;
+            object-fit: cover;
+        }
+
+        /* Message card at top of image */
+        .message-card {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 15px 16px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-align: center;
+            line-height: 1.5;
+            letter-spacing: 0.5px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.2);
+        }
+
+        /* Fade animation for slides */
+        .slide.fade {
+            animation: fadeInOut 10s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            animation: fadeInOut 10s ease-in-out;
+        }
+
+        @keyframes fadeInOut {
+            0% {
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+            }
+        }
+
+        /* First slide animation - 15 seconds */
+        #firstSlide.active {
+            animation: fadeInOut 15s ease-in-out;
+        }
+
+        /* Message slide (apology) */
+        .message-slide {
+            background: linear-gradient(135deg, #fff5f9 0%, #ffe4f0 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .message-content {
+            text-align: center;
+            padding: 40px 30px;
+        }
+
+        .message-content h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .message-content p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .decorative-hearts {
+            font-size: 1.5rem;
+            letter-spacing: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Slideshow navigation dots */
+        .slideshow-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 25px;
+            padding-bottom: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--primary-color);
+        }
+
+        /* ============================================
+           STAGE 3: INVITATION
+           ============================================ */
+
+        .invitation-stage {
+            flex-direction: column;
+        }
+
+        .invitation-content {
+            text-align: center;
+            background: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            animation: slideUp 0.8s ease;
+        }
+
+        .invitation-content h1 {
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .invitation-content h2 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        /* Button container */
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Button styles */
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 71, 87, 0.3);
+        }
+
+        .yes-btn:active {
+            transform: scale(0.98);
+        }
+
+        .no-btn {
+            background: #f0f0f0;
+            color: var(--text-dark);
+            border: 2px solid var(--primary-color);
+        }
+
+        .no-btn:hover {
+            background: var(--light-bg);
+            transform: scale(1.05);
+        }
+
+        /* ============================================
+           STAGE 4: RESPONSE
+           ============================================ */
+
+        .response-stage {
+            flex-direction: column;
+        }
+
+        .response-content {
+            text-align: center;
+            animation: slideUp 0.8s ease;
+        }
+
+        .response-image-wrapper {
+            margin: 40px auto 50px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .response-image {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary-color);
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.3);
+            animation: scale 0.8s ease;
+        }
+
+        .response-content h1 {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            animation: scale 0.8s ease;
+        }
+
+        .response-content p {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* Heart animation container */
+        .heart-animation-container {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            margin-top: 40px;
+        }
+
+        .falling-heart {
+            position: absolute;
+            font-size: 2rem;
+            animation: fall 4s ease-in forwards;
+            opacity: 1;
+        }
+
+        /* Generate falling hearts with staggered animation */
+        .falling-heart:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .falling-heart:nth-child(2) {
+            left: 20%;
+            animation-delay: 0.3s;
+        }
+
+        .falling-heart:nth-child(3) {
+            left: 30%;
+            animation-delay: 0.6s;
+        }
+
+        .falling-heart:nth-child(4) {
+            left: 40%;
+            animation-delay: 0.9s;
+        }
+
+        .falling-heart:nth-child(5) {
+            left: 50%;
+            animation-delay: 1.2s;
+        }
+
+        .falling-heart:nth-child(6) {
+            left: 60%;
+            animation-delay: 1.5s;
+        }
+
+        .falling-heart:nth-child(7) {
+            left: 70%;
+            animation-delay: 1.8s;
+        }
+
+        .falling-heart:nth-child(8) {
+            left: 80%;
+            animation-delay: 2.1s;
+        }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            25% {
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scale {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(600px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0 15px;
+            }
+
+            .envelope {
+                width: 240px;
+                height: 170px;
+            }
+
+            .envelope-flap {
+                border-left: 120px solid transparent;
+                border-right: 120px solid transparent;
+                border-top: 85px solid var(--primary-color);
+            }
+
+            .envelope-heart {
+                font-size: 2.5rem;
+            }
+
+            .click-instruction {
+                font-size: 0.95rem;
+            }
+
+            .slideshow-container {
+                padding: 15px;
+                margin: 0 10px;
+            }
+
+            .slides-wrapper {
+                padding-bottom: 100%;
+            }
+
+            .message-content {
+                padding: 35px 25px;
+            }
+
+            .message-content h2 {
+                font-size: 2rem;
+            }
+
+            .message-content p {
+                font-size: 1rem;
+            }
+
+            .invitation-content {
+                padding: 40px 30px;
+                margin: 0 15px;
+                border-radius: 15px;
+            }
+
+            .invitation-content h1 {
+                font-size: 1.5rem;
+                margin-bottom: 10px;
+            }
+
+            .invitation-content h2 {
+                font-size: 1.3rem;
+                margin-bottom: 30px;
+            }
+
+            .button-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 14px 30px;
+                font-size: 1rem;
+                border-radius: 40px;
+            }
+
+            .response-content {
+                padding: 20px;
+            }
+
+            .response-content h1 {
+                font-size: 2rem;
+                margin-bottom: 15px;
+            }
+
+            .response-content p {
+                font-size: 1.2rem;
+            }
+
+            .heart-animation-container {
+                height: 400px;
+                margin-top: 30px;
+            }
+
+            .falling-heart {
+                font-size: 1.8rem;
+            }
+
+            .slideshow-controls {
+                gap: 8px;
+                margin-top: 15px;
+            }
+
+            .dot {
+                width: 10px;
+                height: 10px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .envelope {
+                width: 220px;
+                height: 155px;
+            }
+
+            .envelope-flap {
+                border-left: 110px solid transparent;
+                border-right: 110px solid transparent;
+                border-top: 77px solid var(--primary-color);
+            }
+
+            .slideshow-container {
+                padding: 12px;
+                margin: 0 5px;
+                max-width: calc(100vw - 30px);
+            }
+
+            .invitation-content {
+                padding: 35px 25px;
+                margin: 0 10px;
+            }
+
+            .invitation-content h1 {
+                font-size: 1.4rem;
+            }
+
+            .invitation-content h2 {
+                font-size: 1.2rem;
+                margin-bottom: 25px;
+            }
+
+            .btn {
+                padding: 13px 25px;
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                overflow-y: auto;
+                padding: 5px;
+            }
+
+            .container {
+                padding: 0 10px;
+            }
+
+            .envelope {
+                width: 200px;
+                height: 140px;
+            }
+
+            .envelope-flap {
+                border-left: 100px solid transparent;
+                border-right: 100px solid transparent;
+                border-top: 70px solid var(--primary-color);
+            }
+
+            .envelope-heart {
+                font-size: 2rem;
+            }
+
+            .click-instruction {
+                font-size: 0.85rem;
+                margin-top: 15px;
+            }
+
+            .slideshow-container {
+                padding: 10px;
+                margin: 0;
+                max-width: 100vw;
+                border-radius: 12px;
+            }
+
+            .slides-wrapper {
+                padding-bottom: 100%;
+                border-radius: 8px;
+            }
+
+            .message-content {
+                padding: 30px 20px;
+            }
+
+            .message-content h2 {
+                font-size: 1.6rem;
+                margin-bottom: 15px;
+            }
+
+            .message-content p {
+                font-size: 0.95rem;
+                line-height: 1.6;
+            }
+
+            .decorative-hearts {
+                font-size: 1.2rem;
+                letter-spacing: 8px;
+            }
+
+            .slideshow-controls {
+                gap: 6px;
+                margin-top: 12px;
+            }
+
+            .dot {
+                width: 8px;
+                height: 8px;
+            }
+
+            .invitation-content {
+                padding: 30px 20px;
+                margin: 0 5px;
+                border-radius: 12px;
+            }
+
+            .invitation-content h1 {
+                font-size: 1.2rem;
+                margin-bottom: 8px;
+            }
+
+            .invitation-content h2 {
+                font-size: 1rem;
+                margin-bottom: 20px;
+            }
+
+            .button-container {
+                flex-direction: column;
+                gap: 12px;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 12px 25px;
+                font-size: 0.95rem;
+                border-radius: 35px;
+            }
+
+            .response-content {
+                padding: 15px;
+            }
+
+            .response-content h1 {
+                font-size: 1.8rem;
+                margin-bottom: 10px;
+            }
+
+            .response-content p {
+                font-size: 1.1rem;
+            }
+
+            .heart-animation-container {
+                height: 300px;
+                margin-top: 20px;
+            }
+
+            .falling-heart {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .envelope {
+                width: 180px;
+                height: 127px;
+            }
+
+            .envelope-flap {
+                border-left: 90px solid transparent;
+                border-right: 90px solid transparent;
+                border-top: 63px solid var(--primary-color);
+            }
+
+            .envelope-heart {
+                font-size: 1.8rem;
+            }
+
+            .click-instruction {
+                font-size: 0.8rem;
+            }
+
+            .invitation-content {
+                padding: 25px 18px;
+                margin: 0 2px;
+            }
+
+            .invitation-content h1 {
+                font-size: 1.1rem;
+            }
+
+            .invitation-content h2 {
+                font-size: 0.95rem;
+                margin-bottom: 18px;
+            }
+
+            .btn {
+                padding: 11px 20px;
+                font-size: 0.9rem;
+            }
+
+            .message-content {
+                padding: 25px 15px;
+            }
+
+            .message-content h2 {
+                font-size: 1.4rem;
+            }
+
+            .message-content p {
+                font-size: 0.9rem;
+            }
+
+            .response-content h1 {
+                font-size: 1.6rem;
+            }
+
+            .response-content p {
+                font-size: 1rem;
+            }
+
+            .heart-animation-container {
+                height: 250px;
+            }
+        }
+
+        /* ============================================
+           MUSIC PLAYER STYLES
+           ============================================ */
+
+        .music-player {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px 15px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .music-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .music-btn {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            border: none;
+            color: white;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(255, 71, 87, 0.2);
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.3);
+        }
+
+        .music-btn:active {
+            transform: scale(0.95);
+        }
+
+        .volume-slider {
+            width: 100px;
+            height: 5px;
+            border-radius: 5px;
+            background: linear-gradient(90deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            border: 2px solid var(--primary-color);
+        }
+
+        .volume-slider::-moz-range-thumb {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            border: 2px solid var(--primary-color);
+        }
+
+        .music-player.muted .music-btn {
+            background: #ddd;
+            color: #999;
+        }
+
+        /* Landscape mode adjustments */
+        @media (max-height: 600px) and (orientation: landscape) {
+            .container {
+                height: auto;
+                padding: 20px 0;
+            }
+
+            .stage {
+                height: auto;
+                padding: 20px 0;
+            }
+
+            .invitation-content {
+                padding: 25px 30px;
+            }
+
+            .invitation-content h1 {
+                margin-bottom: 8px;
+            }
+
+            .invitation-content h2 {
+                margin-bottom: 20px;
+            }
+
+            .button-container {
+                gap: 12px;
+            }
+
+            .heart-animation-container {
+                height: 200px;
+                margin-top: 15px;
+            }
+
+            .slideshow-container {
+                max-width: 400px;
+            }
+
+            .music-player {
+                top: 10px;
+                right: 10px;
+                padding: 8px 12px;
+            }
+
+            .volume-slider {
+                width: 70px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .music-player {
+                top: 15px;
+                right: 15px;
+            }
+
+            .music-controls {
+                gap: 10px;
+            }
+
+            .music-btn {
+                width: 32px;
+                height: 32px;
+                font-size: 1rem;
+            }
+
+            .volume-slider {
+                width: 80px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .music-player {
+                top: 12px;
+                right: 12px;
+                padding: 8px 10px;
+            }
+
+            .music-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 0.9rem;
+            }
+
+            .volume-slider {
+                width: 60px;
+                height: 4px;
+            }
+        }
+    </style>
+    </style>
+</head>
+<body>
+    <!-- Background Music Player -->
+    <div class="music-player">
+        <audio id="bgMusic" autoplay muted loop>
+            <source src="bg music.mp3" type="audio/mpeg">
+            <source src="bg music.wav" type="audio/wav">
+            <source src="bg music.m4a" type="audio/mp4">
+            Your browser does not support the audio element.
+        </audio>
+        <div class="music-controls">
+            <input type="range" id="volumeControl" class="volume-slider" min="0" max="100" value="70" title="Volume">
+        </div>
+    </div>
+
+    <!-- Background decoration -->
+    <div class="background-hearts"></div>
+
+    <!-- Main container -->
+    <div class="container">
+        <!-- STAGE 1: Closed Envelope -->
+        <div class="stage envelope-stage" id="envelopeStage">
+            <div class="envelope" id="envelope">
+                <!-- Envelope body -->
+                <div class="envelope-body">
+                    <!-- Envelope front face -->
+                    <div class="envelope-front"></div>
+                    <!-- Envelope flap (closes) -->
+                    <div class="envelope-flap"></div>
+                    <!-- Heart decoration on front -->
+                    <div class="envelope-heart">❤️</div>
+                </div>
+                <!-- Click instruction -->
+                <p class="click-instruction">Click the envelope to open ✨</p>
+            </div>
+        </div>
+
+        <!-- STAGE 2: Slideshow -->
+        <div class="stage slideshow-stage" id="slideshowStage">
+            <div class="slideshow-container">
+                <!-- Photos slideshow -->
+                <div class="slides-wrapper">
+                    <!-- Title card - Memories intro -->
+                    <div class="slide fade message-slide" id="firstSlide">
+                        <div class="message-content">
+                            <h2>The Memories with My Lovey</h2>
+                            <p>Every moment with you is a beautiful memory I'll cherish forever. 💕</p>
+                            <div class="decorative-hearts">💕 💕 💕</div>
+                        </div>
+                    </div>
+                    <div class="slide fade">
+                        <div class="message-card">Where everything changed — our very first kiss.</div>
+                        <img src="pic1.jpg" alt="Our photo 1">
+                    </div>
+                    <div class="slide fade">
+                        <div class="message-card">Up in the clouds of Antipolo, I fell for you even more.</div>
+                        <img src="pic2.jpg" alt="Our photo 2">
+                    </div>
+                    <div class="slide fade">
+                        <div class="message-card">Side by side, sharing stories on screen and love in silence.</div>
+                        <img src="pic3.jpg" alt="Our photo 3">
+                    </div>
+                    <div class="slide fade">
+                        <div class="message-card">The day I proudly brought you home — my world meeting my family.</div>
+                        <img src="pic4.jpg" alt="Our photo 4">
+                    </div>
+                    <div class="slide fade">
+                        <div class="message-card">You weren't just my girlfriend anymore, you were already family.</div>
+                        <img src="pic5.jpg" alt="Our photo 5">
+                    </div>
+                    <div class="slide fade">
+                        <div class="message-card">Our little secret, stolen moments just for us.</div>
+                        <img src="pic6.jpg" alt="Our photo 6">
+                    </div>
+                    <div class="slide fade">
+                        <div class="message-card">Quiet escapes, loud heartbeats.</div>
+                        <img src="pic7.jpg" alt="Our photo 7">
+                    </div>
+                    <div class="slide fade">
+                        <div class="message-card">Even when hidden, our love always found a way.</div>
+                        <img src="pic8.jpg" alt="Our photo 8">
+                    </div>
+                    <div class="slide fade">
+                        <div class="message-card">From takas dates to forever — I choose you, always.</div>
+                        <img src="pic9.jpg" alt="Our photo 9">
+                    </div>
+                    <!-- Apology message after photos -->
+                    <div class="slide fade message-slide">
+                        <div class="message-content">
+                            <h2>I'm Sorry</h2>
+                            <p>I'm sorry for everything I've done. I know I'm not perfect, but my love for you is real and sincere.</p>
+                            <div class="decorative-hearts">💕 💕 💕</div>
+                        </div>
+                    </div>
+                    <!-- Extended message card -->
+                    <div class="slide fade message-slide">
+                        <div class="message-content">
+                            <p>I'm really sorry for everything I've done and for the times I hurt you.<br><br>
+                            I know I'm not perfect, and I still have so much to learn, but please know that my love for you is genuine and true.<br><br>
+                            On this Day of Love, let's choose to spread love, not hate — always.<br><br>
+                            <strong>Always loving you,<br>Justine ❤️</strong></p>
+                            <div class="decorative-hearts">💕 💕 💕</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slideshow controls -->
+                <div class="slideshow-controls">
+                    <span class="dot" id="dot-0"></span>
+                    <span class="dot" id="dot-1"></span>
+                    <span class="dot" id="dot-2"></span>
+                    <span class="dot" id="dot-3"></span>
+                    <span class="dot" id="dot-4"></span>
+                    <span class="dot" id="dot-5"></span>
+                    <span class="dot" id="dot-6"></span>
+                    <span class="dot" id="dot-7"></span>
+                    <span class="dot" id="dot-8"></span>
+                    <span class="dot" id="dot-9"></span>
+                    <span class="dot" id="dot-10"></span>
+                    <span class="dot" id="dot-11"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- STAGE 3: Valentine's Invitation -->
+        <div class="stage invitation-stage" id="invitationStage">
+            <div class="invitation-content">
+                <h1>Kristhel Marie Alicarte,</h1>
+                <h2>Will you be my Valentine's date?</h2>
+                
+                <!-- Response buttons -->
+                <div class="button-container">
+                    <button class="btn yes-btn" id="yesBtn">Yes ❤️</button>
+                    <button class="btn no-btn" id="noBtn">No</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STAGE 4: Final Response -->
+        <div class="stage response-stage" id="responseStage">
+            <div class="response-content">
+                <div class="response-image-wrapper">
+                    <img src="me.jpg" alt="Me" class="response-image">
+                </div>
+                <h1>Thank you so much ❤️</h1>
+                <p>I love you</p>
+                <div class="heart-animation-container">
+                    <!-- Falling hearts animation -->
+                    <div class="heart falling-heart">❤️</div>
+                    <div class="heart falling-heart">💕</div>
+                    <div class="heart falling-heart">💖</div>
+                    <div class="heart falling-heart">❤️</div>
+                    <div class="heart falling-heart">💕</div>
+                    <div class="heart falling-heart">❤️</div>
+                    <div class="heart falling-heart">💖</div>
+                    <div class="heart falling-heart">💕</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ============================================
+           VALENTINE'S DAY INVITATION - JAVASCRIPT
+           ============================================ */
+
+        // ============================================
+        // STATE MANAGEMENT
+        // ============================================
+
+        const state = {
+            currentSlide: 0,
+            totalSlides: 12, // 1 intro card + 9 photos + 2 apology messages + 1 invitation
+            isAutoPlayActive: true,
+            envelopeOpened: false,
+            invitationAnswered: false
+        };
+
+        // ============================================
+        // DOM ELEMENTS
+        // ============================================
+
+        const envelope = document.getElementById('envelope');
+        const envelopeStage = document.getElementById('envelopeStage');
+        const slideshowStage = document.getElementById('slideshowStage');
+        const invitationStage = document.getElementById('invitationStage');
+        const responseStage = document.getElementById('responseStage');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const dots = document.querySelectorAll('.dot');
+        const slides = document.querySelectorAll('.slide');
+
+        // ============================================
+        // ENVELOPE FUNCTIONALITY
+        // ============================================
+
+        /**
+         * Opens the envelope with animation
+         * Triggered when user clicks on the envelope
+         */
+        envelope.addEventListener('click', () => {
+            if (!state.envelopeOpened) {
+                state.envelopeOpened = true;
+                
+                // Play music when envelope opens
+                playMusicWithUnmute();
+                
+                // Add open class to trigger flap animation
+                envelope.classList.add('open');
+                
+                // Transition to slideshow after a delay
+                setTimeout(() => {
+                    transitionToStage(envelopeStage, slideshowStage);
+                    initializeSlideshow();
+                }, 1200); // Wait for envelope animation to complete
+            }
+        });
+
+        // ============================================
+        // SLIDESHOW FUNCTIONALITY
+        // ============================================
+
+        /**
+         * Initialize slideshow autoplay
+         */
+        function initializeSlideshow() {
+            // Show first slide immediately
+            showSlide(0);
+            
+            // First slide gets 15 seconds, extended message gets 20 seconds, others get 5 seconds
+            state.slideshowInterval = setTimeout(() => {
+                state.currentSlide++;
+                
+                // If we've reached the end of slideshow, transition to invitation
+                if (state.currentSlide >= state.totalSlides) {
+                    clearInterval(state.slideshowInterval);
+                    transitionToInvitation();
+                    return;
+                }
+                
+                showSlide(state.currentSlide);
+                scheduleNextSlide();
+            }, 15000); // First slide stays for 15 seconds
+        }
+
+        /**
+         * Schedule the next slide with appropriate duration
+         */
+        function scheduleNextSlide() {
+            let duration = 10000; // Default 10 seconds for all images
+            
+            // Extended message card (index 11) gets 20 seconds
+            if (state.currentSlide === 11) {
+                duration = 20000;
+            }
+            
+            state.slideshowInterval = setTimeout(() => {
+                state.currentSlide++;
+                
+                // If we've reached the end of slideshow, transition to invitation
+                if (state.currentSlide >= state.totalSlides) {
+                    clearInterval(state.slideshowInterval);
+                    transitionToInvitation();
+                    return;
+                }
+                
+                showSlide(state.currentSlide);
+                scheduleNextSlide();
+            }, duration);
+        }
+
+        /**
+         * Display a specific slide
+         * @param {number} slideIndex - Index of the slide to display
+         */
+        function showSlide(slideIndex) {
+            // Remove active class from all slides
+            slides.forEach(slide => slide.classList.remove('active'));
+            
+            // Remove active class from all dots
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            // Add active class to current slide and dot
+            if (slides[slideIndex]) {
+                slides[slideIndex].classList.add('active');
+            }
+            
+            if (dots[slideIndex]) {
+                dots[slideIndex].classList.add('active');
+            }
+        }
+
+        /**
+         * Handle dot click for manual slide navigation
+         */
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                // Clear autoplay interval
+                clearInterval(state.slideshowInterval);
+                
+                // Update current slide
+                state.currentSlide = index;
+                showSlide(state.currentSlide);
+                
+                // Resume autoplay after 3 seconds of inactivity
+                setTimeout(() => {
+                    if (!state.invitationAnswered) {
+                        state.slideshowInterval = setInterval(() => {
+                            state.currentSlide++;
+                            
+                            if (state.currentSlide >= state.totalSlides) {
+                                clearInterval(state.slideshowInterval);
+                                transitionToInvitation();
+                                return;
+                            }
+                            
+                            showSlide(state.currentSlide);
+                        }, 5000);
+                    }
+                }, 3000);
+            });
+        });
+
+        // ============================================
+        // STAGE TRANSITIONS
+        // ============================================
+
+        /**
+         * Transition from one stage to another with smooth animation
+         * @param {HTMLElement} fromStage - Current stage to hide
+         * @param {HTMLElement} toStage - Next stage to show
+         */
+        function transitionToStage(fromStage, toStage) {
+            // Remove active class from current stage
+            fromStage.classList.remove('active');
+            
+            // Add active class to new stage (slight delay for smooth effect)
+            setTimeout(() => {
+                toStage.classList.add('active');
+            }, 100);
+        }
+
+        /**
+         * Transition from slideshow to invitation stage
+         */
+        function transitionToInvitation() {
+            // Stop slideshow autoplay
+            clearInterval(state.slideshowInterval);
+            
+            // Fade out slideshow and show invitation
+            transitionToStage(slideshowStage, invitationStage);
+        }
+
+        // ============================================
+        // BUTTON INTERACTIONS
+        // ============================================
+
+        /**
+         * Handle "Yes" button click
+         */
+        yesBtn.addEventListener('click', () => {
+            if (!state.invitationAnswered) {
+                state.invitationAnswered = true;
+                
+                // Transition to response stage
+                transitionToStage(invitationStage, responseStage);
+                
+                // Trigger response animations
+                triggerHeartAnimations();
+            }
+        });
+
+        /**
+         * Handle "No" button click - Make the button run away playfully
+         */
+        noBtn.addEventListener('click', (event) => {
+            // Prevent default button behavior
+            event.preventDefault();
+            
+            // Generate random position to move the button to
+            const randomX = (Math.random() - 0.5) * 400; // Random X between -200 and 200
+            const randomY = (Math.random() - 0.5) * 300; // Random Y between -150 and 150
+            const randomRotate = (Math.random() - 0.5) * 30; // Random rotation
+            
+            // Apply transition before transform for smooth animation
+            noBtn.style.transition = 'all 0.4s ease-out';
+            
+            // Apply transform to move button away with rotation
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px) rotate(${randomRotate}deg) scale(0.95)`;
+            
+            // Make sure it can run away again on next click
+            noBtn.addEventListener('mouseenter', () => {
+                // Reset position when user tries to hover over it to let it escape again
+                noBtn.style.transition = 'all 0.4s ease-out';
+            });
+        });
+
+        // ============================================
+        // HEART ANIMATIONS
+        // ============================================
+
+        /**
+         * Trigger heart falling animation on the response page
+         */
+        function triggerHeartAnimations() {
+            const heartContainer = document.querySelector('.heart-animation-container');
+            
+            // Re-trigger animation by removing and re-adding elements
+            const hearts = heartContainer.querySelectorAll('.falling-heart');
+            hearts.forEach(heart => {
+                heart.style.animation = 'none';
+                // Force reflow to restart animation
+                void heart.offsetWidth;
+                heart.style.animation = 'fall 4s ease-in forwards';
+            });
+            
+            // Optional: Repeat the animation multiple times for celebration effect
+            setTimeout(() => {
+                triggerHeartAnimations();
+            }, 5000); // Repeat animation every 5 seconds
+        }
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+
+        /**
+         * Initialize the page on load
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Show envelope stage by default
+            envelopeStage.classList.add('active');
+            
+            // Log initialization
+            console.log('💝 Valentine\'s Day Invitation loaded successfully!');
+            console.log('Click the envelope to begin your romantic journey...');
+        });
+
+        // ============================================
+        // UTILITY FUNCTIONS
+        // ============================================
+
+        /**
+         * Log messages for debugging
+         */
+        function log(message) {
+            console.log(`[Valentine's Invitation] ${message}`);
+        }
+
+        // ============================================
+        // MUSIC PLAYER FUNCTIONALITY
+        // ============================================
+
+        const bgMusic = document.getElementById('bgMusic');
+        const volumeControl = document.getElementById('volumeControl');
+        const musicPlayer = document.querySelector('.music-player');
+
+        // Function to play music with unmuted state
+        function playMusicWithUnmute() {
+            bgMusic.muted = false;
+            bgMusic.volume = 0.7;
+            volumeControl.value = 70;
+            
+            bgMusic.play().then(() => {
+                log('Music playing');
+            }).catch(err => {
+                log('Autoplay blocked: ' + err);
+            });
+        }
+
+        // Set initial volume
+        bgMusic.volume = 0.7;
+        
+        // Unmute immediately for autoplay
+        bgMusic.muted = false;
+
+        // Volume control
+        volumeControl.addEventListener('input', (e) => {
+            bgMusic.volume = e.target.value / 100;
+        });
+
+        // Auto-play music when envelope opens
+        // (Music is triggered by envelope click event above)
+
+        // Log important events for debugging
+        window.addEventListener('load', () => {
+            log('Page fully loaded');
+            log('Music player initialized - Volume: 70%');
+        });
+
+        envelope.addEventListener('click', () => {
+            log('Envelope clicked - opening animation started');
+        });
+    </script>
+</body>
+</html>

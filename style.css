@@ -1,0 +1,622 @@
+/* ============================================
+   VALENTINE'S DAY INVITATION - STYLESHEET
+   ============================================ */
+
+/* Root color variables for easy customization */
+:root {
+    --primary-color: #ff6b9d;
+    --secondary-color: #ffa5c7;
+    --accent-color: #ff4757;
+    --light-bg: #ffe4f0;
+    --text-dark: #333;
+    --text-light: #666;
+}
+
+/* ============================================
+   GENERAL STYLES
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fff5f9 0%, #ffe4f0 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-dark);
+    overflow: hidden;
+}
+
+/* Background decorative hearts */
+.background-hearts {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.background-hearts::before,
+.background-hearts::after {
+    content: '💗';
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.1;
+}
+
+.background-hearts::before {
+    top: 10%;
+    left: 5%;
+    animation: float 6s ease-in-out infinite;
+}
+
+.background-hearts::after {
+    bottom: 10%;
+    right: 5%;
+    animation: float 8s ease-in-out infinite reverse;
+}
+
+/* ============================================
+   CONTAINER & STAGES
+   ============================================ */
+
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    height: 100vh;
+    z-index: 2;
+}
+
+.stage {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.stage.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ============================================
+   STAGE 1: ENVELOPE
+   ============================================ */
+
+.envelope-stage {
+    flex-direction: column;
+    gap: 30px;
+}
+
+.envelope {
+    position: relative;
+    width: 280px;
+    height: 200px;
+    cursor: pointer;
+}
+
+.envelope-body {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Envelope back/body */
+.envelope-front {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ff9ebb 0%, #ffa5c7 100%);
+    border: 3px solid var(--accent-color);
+    border-radius: 5px;
+    box-shadow: 0 10px 40px rgba(255, 107, 157, 0.3);
+    z-index: 1;
+    transform-origin: top;
+}
+
+/* Envelope flap (triangular closure) */
+.envelope-flap {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 100px solid var(--primary-color);
+    top: 0;
+    left: 0;
+    z-index: 2;
+    transform-origin: top;
+    transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 0 5px 15px rgba(255, 107, 157, 0.2);
+}
+
+/* Flap opens when envelope is clicked */
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+/* Heart decoration on envelope */
+.envelope-heart {
+    position: absolute;
+    font-size: 3rem;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+/* Click instruction text */
+.click-instruction {
+    font-size: 1rem;
+    color: var(--text-light);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* ============================================
+   STAGE 2: SLIDESHOW
+   ============================================ */
+
+.slideshow-stage {
+    flex-direction: column;
+}
+
+.slideshow-container {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    padding: 20px;
+}
+
+.slides-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 100%;
+    overflow: hidden;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Fade animation for slides */
+.slide.fade {
+    animation: fadeInOut 4s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+    animation: fadeInOut 4s ease-in-out;
+}
+
+@keyframes fadeInOut {
+    0% {
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Message slide (apology) */
+.message-slide {
+    background: linear-gradient(135deg, #fff5f9 0%, #ffe4f0 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.message-content {
+    text-align: center;
+    padding: 40px 30px;
+}
+
+.message-content h2 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+
+.message-content p {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.decorative-hearts {
+    font-size: 1.5rem;
+    letter-spacing: 10px;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Slideshow navigation dots */
+.slideshow-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ddd;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.dot.active {
+    background: var(--primary-color);
+}
+
+/* ============================================
+   STAGE 3: INVITATION
+   ============================================ */
+
+.invitation-stage {
+    flex-direction: column;
+}
+
+.invitation-content {
+    text-align: center;
+    background: white;
+    padding: 60px 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+    max-width: 500px;
+    animation: slideUp 0.8s ease;
+}
+
+.invitation-content h1 {
+    font-size: 2rem;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.invitation-content h2 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 40px;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+/* Button container */
+.button-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Button styles */
+.btn {
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.yes-btn {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+    color: white;
+}
+
+.yes-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(255, 71, 87, 0.3);
+}
+
+.yes-btn:active {
+    transform: scale(0.98);
+}
+
+.no-btn {
+    background: #f0f0f0;
+    color: var(--text-dark);
+    border: 2px solid var(--primary-color);
+}
+
+.no-btn:hover {
+    background: var(--light-bg);
+    transform: scale(1.05);
+}
+
+/* ============================================
+   STAGE 4: RESPONSE
+   ============================================ */
+
+.response-stage {
+    flex-direction: column;
+}
+
+.response-content {
+    text-align: center;
+    animation: slideUp 0.8s ease;
+}
+
+.response-content h1 {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    animation: scale 0.8s ease;
+}
+
+.response-content p {
+    font-size: 1.5rem;
+    color: var(--accent-color);
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+/* Heart animation container */
+.heart-animation-container {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    margin-top: 40px;
+}
+
+.falling-heart {
+    position: absolute;
+    font-size: 2rem;
+    animation: fall 4s ease-in forwards;
+    opacity: 1;
+}
+
+/* Generate falling hearts with staggered animation */
+.falling-heart:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.falling-heart:nth-child(2) {
+    left: 20%;
+    animation-delay: 0.3s;
+}
+
+.falling-heart:nth-child(3) {
+    left: 30%;
+    animation-delay: 0.6s;
+}
+
+.falling-heart:nth-child(4) {
+    left: 40%;
+    animation-delay: 0.9s;
+}
+
+.falling-heart:nth-child(5) {
+    left: 50%;
+    animation-delay: 1.2s;
+}
+
+.falling-heart:nth-child(6) {
+    left: 60%;
+    animation-delay: 1.5s;
+}
+
+.falling-heart:nth-child(7) {
+    left: 70%;
+    animation-delay: 1.8s;
+}
+
+.falling-heart:nth-child(8) {
+    left: 80%;
+    animation-delay: 2.1s;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    25% {
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scale {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(600px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    .container {
+        max-width: 100%;
+        padding: 0 20px;
+    }
+
+    .envelope {
+        width: 240px;
+        height: 170px;
+    }
+
+    .envelope-flap {
+        border-left: 120px solid transparent;
+        border-right: 120px solid transparent;
+        border-top: 85px solid var(--primary-color);
+    }
+
+    .invitation-content {
+        padding: 40px 30px;
+        margin: 0 20px;
+    }
+
+    .invitation-content h1 {
+        font-size: 1.5rem;
+    }
+
+    .invitation-content h2 {
+        font-size: 1.3rem;
+    }
+
+    .button-container {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .response-content h1 {
+        font-size: 2rem;
+    }
+
+    .response-content p {
+        font-size: 1.2rem;
+    }
+
+    .slideshow-container {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .envelope {
+        width: 200px;
+        height: 140px;
+    }
+
+    .envelope-flap {
+        border-left: 100px solid transparent;
+        border-right: 100px solid transparent;
+        border-top: 70px solid var(--primary-color);
+    }
+
+    .click-instruction {
+        font-size: 0.9rem;
+    }
+
+    .envelope-heart {
+        font-size: 2rem;
+    }
+
+    .invitation-content {
+        padding: 30px 20px;
+        margin: 0 10px;
+    }
+
+    .invitation-content h1 {
+        font-size: 1.3rem;
+    }
+
+    .invitation-content h2 {
+        font-size: 1.1rem;
+    }
+
+    .btn {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+
+    .message-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .message-content p {
+        font-size: 0.95rem;
+    }
+}
